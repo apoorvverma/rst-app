@@ -8,6 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@google/generative-ai": "^0.24.1",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest"

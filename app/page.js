@@ -1,21 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import OnboardingForm from "./components/OnboardingForm";
+import { useLocalStorage } from "./hooks/useLocalStorage";
 
 export default function Home() {
-  const [message, setMessage] = useState("");
+  const router = useRouter();
+  const [learningPlan, , , isLoaded] = useLocalStorage("learningPlan", null);
+
+  useEffect(() => {
+    if (isLoaded && learningPlan) {
+      router.push("/plan");
+    }
+  }, [isLoaded, learningPlan, router]);
+
+  if (!isLoaded) return null;
+  if (learningPlan) return null;
 
   return (
     <div className="container">
-      <h1>RST App</h1>
-      <input
-        type="text"
-        placeholder="Type a message…"
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
-        autoFocus
-      />
-      {message && <p className="output">{message}</p>}
+      <OnboardingForm />
     </div>
   );
 }
